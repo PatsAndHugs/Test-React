@@ -11,7 +11,7 @@ function ImageCarousel({ onCurrentImgIndexChange }: CurrentIndexProp) {
   const [imgIndex, setImgIndex] = useState(0);
   const btnIndexActive = "flex-auto bg-white/50 rounded-full h-3 w-3";
   const btnIndexInactive = "flex-auto bg-blue-500 rounded-full h-3 w-3";
-
+  const imgIndexIndicatorKey: string = "imageIndicator";
   return (
     <div className="container mx-auto ">
       <div className="flex justify-between relative">
@@ -48,6 +48,7 @@ function ImageCarousel({ onCurrentImgIndexChange }: CurrentIndexProp) {
         <div className="flex-auto absolute bottom-0 left-1/2 -translate-x-1/2 flex space-x-2">
           {[...Array(ImgList.length)].map((_, index) => (
             <button
+              key={imgIndexIndicatorKey + index}
               className={imgIndex === index ? btnIndexInactive : btnIndexActive}
             />
           ))}
