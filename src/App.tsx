@@ -5,11 +5,11 @@ import ProjectBar from "./components/ProjectsBar";
 import VideoBackground from "./components/VideoBg";
 import myVideo from "/AqutanKawaii.mp4";
 
-function App() {
+const App: React.FC = () => {
   return (
     <>
       <div className="absolute w-full h-full">
-        <VideoBackground videoSource={myVideo} />
+        <VideoBackground videoSource={myVideo} startTime={10} pauseTime={10} />
       </div>
       <div className="relative z-1 top-0">
         <NavBar />
@@ -18,6 +18,6 @@ function App() {
       </div>
     </>
   );
-}
+};
 
 export default App;
